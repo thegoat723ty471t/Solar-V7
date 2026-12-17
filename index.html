@@ -4,132 +4,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOLAR</title>
+<title>SOLAR Browser</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #101114;
   color: white;
   font-family: Arial, sans-serif;
 }
-header {
-  height: 65px;
+
+/* TOP TABS */
+.tab-bar {
+  height: 53px;
+  background: #191a1f;
   display: flex;
   align-items: center;
-  padding: 0 30px;
+  padding: 7px 12px 0;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab {
+  background: #25262c;
+  color: #aaa;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 9px 9px 0 0;
+  min-width: 125px;
+  max-width: 200px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tab.active {
+  background: #101114;
+  color: white;
+}
+
+.close {
+  font-size: 17px;
+  color: #999;
+}
+
+.close:hover { color: white; }
+
+.plus {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 50%;
+}
+
+.plus:hover { background: #303139; }
+
+/* ADDRESS BAR */
+.toolbar {
+  height: 60px;
+  background: #101114;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 12px;
   border-bottom: 1px solid #292a30;
 }
-.logo { font-size: 23px; font-weight: bold; letter-spacing: 4px; }
-main { max-width: 1000px; margin: 100px auto; padding: 20px; text-align: center; }
-h1 { font-size: 65px; letter-spacing: 12px; margin-bottom: 10px; }
-.subtitle { color: #999; margin-bottom: 40px; }
-.search {
-  display: flex;
-  max-width: 650px;
-  margin: auto;
-  background: #1c1d22;
-  border: 1px solid #35363e;
-  border-radius: 12px;
-  padding: 7px;
+
+.toolbar button {
+  background: #25262c;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
 }
-input {
+
+.address {
+  flex: 1;
+  display: flex;
+  background: #25262c;
+  border-radius: 20px;
+  padding: 5px 14px;
+}
+
+.address input {
   flex: 1;
   min-width: 0;
   background: transparent;
-  border: 0;
-  outline: 0;
+  border: none;
+  outline: none;
   color: white;
-  padding: 13px;
+  font-size: 14px;
+  padding: 7px;
+}
+
+/* PAGES */
+#pages {
+  height: calc(100vh - 113px);
+  position: relative;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.page.active { display: block; }
+
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.home h1 {
+  font-size: 65px;
+  letter-spacing: 12px;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 35px;
+}
+
+.search {
+  display: flex;
+  max-width: 620px;
+  width: 100%;
+  background: #25262c;
+  padding: 7px;
+  border: 1px solid #383941;
+  border-radius: 12px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding: 12px;
   font-size: 15px;
 }
-button {
+
+.search button {
   background: white;
   color: #111;
-  border: 0;
+  border: none;
   border-radius: 8px;
-  padding: 0 22px;
+  padding: 0 20px;
   cursor: pointer;
-  font-weight: bold;
 }
+
 .shortcuts {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 35px;
+  margin-top: 30px;
 }
-a {
-  color: #ddd;
+
+.shortcuts a {
+  color: white;
   text-decoration: none;
-  background: #1c1d22;
-  padding: 13px 20px;
+  background: #25262c;
+  padding: 13px 19px;
   border-radius: 9px;
 }
-a:hover { background: #303139; }
-.browser {
-  display: none;
-  margin: 55px auto 0;
-  max-width: 900px;
-  text-align: left;
-}
-.browser input { border: 1px solid #35363e; border-radius: 8px; }
-.browser iframe {
+
+.shortcuts a:hover { background: #393a42; }
+
+iframe {
   width: 100%;
-  height: 500px;
-  margin-top: 15px;
-  border: 1px solid #35363e;
-  border-radius: 10px;
+  height: 100%;
+  border: none;
   background: white;
 }
-.note { color: #777; font-size: 12px; margin-top: 12px; }
+
 </style>
 </head>
+
 <body>
-<header><div class="logo">SOLAR</div></header>
 
-<main>
-<h1>SOLAR</h1>
-<p class="subtitle">first official website</p>
-
-<form class="search" action="https://www.google.com/search" method="GET" target="_blank">
-<input name="q" placeholder="Search the web..." required>
-<button type="submit">Search</button>
-</form>
-
-<div class="shortcuts">
-<a href="https://www.google.com" target="_blank">Google</a>
-<a href="https://www.youtube.com" target="_blank">YouTube</a>
-<a href="https://www.wikipedia.org" target="_blank">Wikipedia</a>
-<a href="https://github.com" target="_blank">GitHub</a>
+<div class="tab-bar">
+  <div class="tabs" id="tabs"></div>
+  <button class="plus" onclick="newTab()" title="New tab">+</button>
 </div>
 
-<div class="browser">
-<h2>Browser window</h2>
-<form id="addressForm">
-<input id="address" placeholder="Enter a website address..." required>
-<button type="submit">Go</button>
-</form>
-<iframe id="webview" title="Website preview"></iframe>
-<p class="note">Some websites block being displayed inside another website. Those sites may not load here.</p>
+<div class="toolbar">
+  <button onclick="goBack()" title="Back">←</button>
+  <button onclick="goForward()" title="Forward">→</button>
+  <button onclick="reloadPage()" title="Reload">↻</button>
+
+  <form class="address" id="addressForm">
+    <input id="addressInput" placeholder="Search or enter a website address">
+  </form>
 </div>
-</main>
+
+<div id="pages"></div>
 
 <script>
-document.querySelector(".browser").style.display = "block";
+let tabs = [];
+let activeTab = null;
+let nextId = 1;
 
-document.getElementById("addressForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  let address = document.getElementById("address").value.trim();
-  if (!/^https?:\/\//i.test(address)) address = "https://" + address;
-  try {
-    const url = new URL(address);
-    if (url.protocol !== "https:" && url.protocol !== "http:") return;
-    document.getElementById("webview").src = url.href;
-  } catch {
-    alert("Please enter a valid website address.");
+function newTab(url = "home") {
+  const id = nextId++;
+
+  tabs.push({
+    id,
+    title: "New Tab",
+    url,
+    history: [],
+    historyIndex: -1
+  });
+
+  const page = document.createElement("div");
+  page.className = "page";
+  page.id = "page-" + id;
+
+  if (url === "home") {
+    page.innerHTML = `
+      <div class="home">
+        <h1>SOLAR</h1>
+        <p class="subtitle">first official website</p>
+
+        <form class="search" onsubmit="searchFromHome(event)">
+          <input placeholder="Search the web..." required>
+          <button>Search</button>
+        </form>
+
+        <div class="shortcuts">
+          <a href="https://www.google.com" target="_blank">Google</a>
+          <a href="https://www.youtube.com" target="_blank">YouTube</a>
+          <a href="https://www.wikipedia.org" target="_blank">Wikipedia</a>
+          <a href="https://github.com" target="_blank">GitHub</a>
+        </div>
+      </div>`;
+  } else {
+    page.innerHTML = `<iframe></iframe>`;
   }
-});
+
+  document.getElementById("pages").appendChild(page);
+  switchTab(id);
+}
+
+function drawTabs() {
+  const container = document.getElementById("tabs");
+  container.innerHTML = "";
+
+  tabs.forEach(tab => {
+    const button = document.createElement("button");
+    button.className = "tab" + (tab.id === activeTab ? " active" : "");
+
+    const title = document.createElement("span");
+    title.textContent = tab.title;
+
+    const close = document.createElement("span");
+    close.className = "close";
+    close.textContent = "×";
+
+    close.onclick = (event) => {
+      event.stopPropagation();
+      closeTab(tab.id);
+    };
+
+    button.append(title, close);
+    button.onclick = () => switchTab(tab.id);
+    container.appendChild(button);
+  });
+}
+
+function switchTab(id) {
+  activeTab = id;
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page-" + id).classList.add("active");
+
+  const tab = tabs.find(t => t.id === id);
+  document.getElementById("addressInput").value =
+    tab.url === "home" ? "" : tab.url;
+
+  drawTabs();
+}
+
+function closeTab(id) {
+  const index = tabs.findIndex(t => t.id === id);
+  if (index === -1) return;
+
+  document.getElementById("page-" + id).remove();
+  tabs.splice(index, 1);
+
+  if (tabs.length === 0) {
+    newTab();
+  } else if (activeTab === id) {
+    switchTab(tabs[Math.max(0, index - 1)].id);
+  } else {
+    drawTabs();
+  }
+}
+
+function navigate(address) {
+  if (!address.trim()) return;
+
+  let url = address.trim();
+
+  if (!url.includes(".") || url.includes(" ")) {
+    url = "https://www.google.com/search?q=" + encodeURIComponent(url);
+  } else if (!/^https?:\/\//i.test(url)) {
+    url = "https://" + url;
+  }
+
+  try {
+    const parsed = new URL(url);
+    if (!["http:", "https:"].includes(parsed.protocol)) return;
+
+    const tab = tabs.find(t => t.id === activeTab);
+    tab.url = parsed.href;
+    tab.title = parsed.hostname;
+
+    const page = document.getElementById("page-" + activeTab);
+    page.innerHTML = `<iframe src="${parsed.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" title="Website"></iframe>`;
+
+    drawTabs();
+    document.getElementById("addressInput").value = parsed.href;
+  } catch {
+    alert("Please enter a valid address.");
+  }
+}
+
+document.getElementById("addressForm").onsubmit = function(event) {
+  event.preventDefault();
+  navigate(document.getElementById("addressInput").value);
+};
+
+function searchFromHome(event) {
+  event.preventDefault();
+  navigate(event.target.querySelector("input").value);
+}
+
+function goBack() {
+  const frame = document.querySelector("#page-" + activeTab + " iframe");
+  if (frame) {
+    try { frame.contentWindow.history.back(); } catch {}
+  }
+}
+
+function goForward() {
+  const frame = document.querySelector("#page-" + activeTab + " iframe");
+  if (frame) {
+    try { frame.contentWindow.history.forward(); } catch {}
+  }
+}
+
+function reloadPage() {
+  const frame = document.querySelector("#page-" + activeTab + " iframe");
+  if (frame) {
+    try { frame.contentWindow.location.reload(); } catch {}
+  }
+}
+
+newTab();
 </script>
+
 </body>
 </html>
